@@ -53,6 +53,7 @@ header {
     align-items: center;
     overflow: hidden;
     height: 44px;
+    app-region: drag;
 }
 
 button {
@@ -133,6 +134,7 @@ button:hover {
 .li.dropdown {
     display: inline-block;
     cursor: pointer;
+    app-region: no-drag;
 }
 
 .dropdown-content {
@@ -253,24 +255,11 @@ input[type=checkbox] {
 }
 
 .cornerlogo {
-    width: 45.25px;
     display: flex !important;
     justify-content: center;
     place-items: center;
     padding-top: 10px !important;
     width: fit-content;
-}
-
-#resourceMonitor {
-    float: right !important;
-    position: absolute !important;
-    right: 0;
-    height: 44px;
-    overflow: hidden;
-}
-
-#resourceMonitor canvas {
-    height: 43px !important;
 }
 
 .halfbutton {
@@ -362,21 +351,24 @@ input::-webkit-inner-spin-button {
 }
 
 .homeNavbar img {
-    width: 30px;
+    width: 18px;
     float: left;
-    margin: 10px;
-    border-radius: 5px;
+    margin: 12px;
+    margin-top: 14px;
 }
 
-.homeNavbar h2 {
-    padding: 9px;
-    padding-left: 50px;
-    font-weight: normal;
+.homeNavbar span {
+    float: left;
+    position: absolute;
+    margin: 12px;
+    margin-left: 0;
 }
 
 .homeNavbar {
     background: var(--ui-base-color);
     border-bottom: var(--ui-button-hover-color) solid 1px;
+    height: 44px;
+    app-region: drag;
 }
 
 .login {
@@ -530,6 +522,11 @@ a {
     place-items: center;
     padding: 10px;
     box-sizing: border-box;
+}
+
+.codemirror-line span {
+    font-family: monospace;
+    font-size: 12px;
 }
 
 @keyframes progressbar {

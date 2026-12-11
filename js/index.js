@@ -5,13 +5,6 @@ var sceneSchematics = [];
 var explorerMenu = document.getElementById("explorer")
 var explorerList = document.getElementById("explorercontent")
 
-//performance stats
-var stats = new Stats();
-stats.dom.id = "resourceMonitor"
-stats.dom.style.left = ''
-document.getElementById("controls").appendChild(stats.dom);
-//scene.fog = new THREE.Fog(0xadd8e6, 10, 100);
-
 //create a camera
 var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000000);
 camera.position.set(5, 5, 5);
@@ -45,9 +38,7 @@ composer.addPass(outlinePass);
 
 //render
 function animate() {
-    stats.begin();
     if (document.getElementById("homepage").style.display == "none") composer.render(scene, camera);
-    stats.end();
 
     const delta = clock.getDelta();
     controls.update(delta);

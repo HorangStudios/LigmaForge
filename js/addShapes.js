@@ -26,26 +26,25 @@ var valueLabel = {
     "distance": "Distance",
 }
 
-// cube spawn code
-addElem.cube = function (x, y, z, sizeX, sizeY, sizeZ, color) {
-    sceneSchematics.push({
+//scene schematics node reference
+var nodeTemplates = {
+    "cube": {
         "name": "cube",
         "type": "cube",
-        "uuid": makeUniqueId(sceneSchematics),
 
-        "x": x,
-        "y": y,
-        "z": z,
+        "x": 0,
+        "y": 0,
+        "z": 0,
 
         "rotx": 0,
         "roty": 0,
         "rotz": 0,
 
-        "sizeX": sizeX,
-        "sizeY": sizeY,
-        "sizeZ": sizeZ,
+        "sizeX": 1,
+        "sizeY": 1,
+        "sizeZ": 1,
 
-        "color": color,
+        "color": "#ff0000",
         "tex": false,
         "opacity": 1,
 
@@ -54,32 +53,24 @@ addElem.cube = function (x, y, z, sizeX, sizeY, sizeZ, color) {
         "clickScript": "",
 
         "mass": 0
-    })
-
-    listSchematic()
-    addObject()
-}
-
-// sphere spawn code
-addElem.sphere = function (x, y, z, sizeX, sizeY, sizeZ, color) {
-    sceneSchematics.push({
+    },
+    "sphere": {
         "name": "sphere",
         "type": "spherev2",
-        "uuid": makeUniqueId(sceneSchematics),
 
-        "x": x,
-        "y": y,
-        "z": z,
+        "x": 0,
+        "y": 0,
+        "z": 0,
 
         "rotx": 0,
         "roty": 0,
         "rotz": 0,
 
-        "sizeX": sizeX,
-        "sizeY": sizeY,
-        "sizeZ": sizeZ,
+        "sizeX": 1,
+        "sizeY": 1,
+        "sizeZ": 1,
 
-        "color": color,
+        "color": "#ff0000",
         "tex": false,
         "opacity": 1,
 
@@ -88,32 +79,24 @@ addElem.sphere = function (x, y, z, sizeX, sizeY, sizeZ, color) {
         "clickScript": "",
 
         "mass": 0
-    })
-
-    listSchematic()
-    addObject()
-}
-
-// cylinder spawn code
-addElem.cylinder = function (x, y, z, sizeX, sizeY, sizeZ, color) {
-    sceneSchematics.push({
+    },
+    "cylinder": {
         "name": "cylinder",
         "type": "cylinderv2",
-        "uuid": makeUniqueId(sceneSchematics),
 
-        "x": x,
-        "y": y,
-        "z": z,
+        "x": 0,
+        "y": 0,
+        "z": 0,
 
         "rotx": 0,
         "roty": 0,
         "rotz": 0,
 
-        "sizeX": sizeX,
-        "sizeY": sizeY,
-        "sizeZ": sizeZ,
+        "sizeX": 1,
+        "sizeY": 1,
+        "sizeZ": 1,
 
-        "color": color,
+        "color": "#ff0000",
         "tex": false,
         "opacity": 1,
 
@@ -122,32 +105,24 @@ addElem.cylinder = function (x, y, z, sizeX, sizeY, sizeZ, color) {
         "clickScript": "",
 
         "mass": 0
-    })
-
-    listSchematic()
-    addObject()
-}
-
-// spawn node spawn code
-addElem.spawnnode = function (x, y, z, sizeX, sizeY, sizeZ, color) {
-    sceneSchematics.push({
+    },
+    "spawnnode": {
         "name": "Spawn Node",
         "type": "spawnnode",
-        "uuid": makeUniqueId(sceneSchematics),
 
-        "x": x,
-        "y": y,
-        "z": z,
+        "x": 0,
+        "y": 0,
+        "z": 0,
 
         "rotx": 0,
         "roty": 0,
         "rotz": 0,
 
-        "sizeX": sizeX,
-        "sizeY": sizeY,
-        "sizeZ": sizeZ,
+        "sizeX": 1,
+        "sizeY": 1,
+        "sizeZ": 1,
 
-        "color": color,
+        "color": "#ff0000",
         "tex": false,
         "opacity": 1,
         "team": "none",
@@ -157,34 +132,130 @@ addElem.spawnnode = function (x, y, z, sizeX, sizeY, sizeZ, color) {
         "clickScript": "",
 
         "mass": 0
-    })
-
-    listSchematic()
-    addObject()
-}
-
-// light spawn code
-addElem.light = function (x, y, z, intensity, distance, color) {
-    sceneSchematics.push({
+    },
+    "light": {
         "name": "light",
         "type": "light",
-        "uuid": makeUniqueId(sceneSchematics),
 
-        "x": x,
-        "y": y,
-        "z": z,
+        "x": 0,
+        "y": 0,
+        "z": 0,
 
         "rotx": 0,
         "roty": 0,
         "rotz": 0,
 
-        "intensity": intensity,
-        "distance": distance,
-        "color": color,
-    })
+        "intensity": 1,
+        "distance": 10,
+        "color": "#ff0000",
+    },
+    "gltf": {
+        "name": "gltfModel",
+        "type": "importedGLTFModel",
 
-    listSchematic()
-    addObject()
+        "x": 0,
+        "y": 0,
+        "z": 0,
+
+        "sizeX": 1,
+        "sizeY": 1,
+        "sizeZ": 1,
+
+        "rotx": 0,
+        "roty": 0,
+        "rotz": 0,
+
+        "initScript": "",
+        "updateScript": "",
+        "clickScript": "",
+
+        "gltfData": "DataURLContent",
+        "mass": 0
+    }
+}
+
+// cube spawn code
+addElem.cube = function (x, y, z, sizeX, sizeY, sizeZ, color) {
+    let newCube = JSON.parse(JSON.stringify(nodeTemplates["cube"]));
+    newCube["uuid"] = makeUniqueId(sceneSchematics);
+    newCube["color"] = color;
+    newCube["sizeX"] = sizeX;
+    newCube["sizeY"] = sizeY;
+    newCube["sizeZ"] = sizeZ;
+    newCube["x"] = x;
+    newCube["y"] = y;
+    newCube["z"] = z;
+
+    sceneSchematics.push(newCube);
+    listSchematic();
+    addObject();
+}
+
+// sphere spawn code
+addElem.sphere = function (x, y, z, sizeX, sizeY, sizeZ, color) {
+    let newSphere = JSON.parse(JSON.stringify(nodeTemplates["sphere"]));
+    newSphere["uuid"] = makeUniqueId(sceneSchematics);
+    newSphere["color"] = color;
+    newSphere["sizeX"] = sizeX;
+    newSphere["sizeY"] = sizeY;
+    newSphere["sizeZ"] = sizeZ;
+    newSphere["x"] = x;
+    newSphere["y"] = y;
+    newSphere["z"] = z;
+
+    sceneSchematics.push(newSphere);
+    listSchematic();
+    addObject();
+}
+
+// cylinder spawn code
+addElem.cylinder = function (x, y, z, sizeX, sizeY, sizeZ, color) {
+    let newCylinder = JSON.parse(JSON.stringify(nodeTemplates["cylinder"]));
+    newCylinder["uuid"] = makeUniqueId(sceneSchematics);
+    newCylinder["color"] = color;
+    newCylinder["sizeX"] = sizeX;
+    newCylinder["sizeY"] = sizeY;
+    newCylinder["sizeZ"] = sizeZ;
+    newCylinder["x"] = x;
+    newCylinder["y"] = y;
+    newCylinder["z"] = z;
+
+    sceneSchematics.push(newCylinder);
+    listSchematic();
+    addObject();
+}
+
+// spawn node spawn code
+addElem.spawnnode = function (x, y, z, sizeX, sizeY, sizeZ, color) {
+    let newSpawn = JSON.parse(JSON.stringify(nodeTemplates["spawnnode"]));
+    newSpawn["uuid"] = makeUniqueId(sceneSchematics);
+    newSpawn["color"] = color;
+    newSpawn["sizeX"] = sizeX;
+    newSpawn["sizeY"] = sizeY;
+    newSpawn["sizeZ"] = sizeZ;
+    newSpawn["x"] = x;
+    newSpawn["y"] = y;
+    newSpawn["z"] = z;
+
+    sceneSchematics.push(newSpawn);
+    listSchematic();
+    addObject();
+}
+
+// light spawn code
+addElem.light = function (x, y, z, intensity, distance, color) {
+    let newLight = JSON.parse(JSON.stringify(nodeTemplates["light"]));
+    newLight["uuid"] = makeUniqueId(sceneSchematics);
+    newLight["intensity"] = intensity;
+    newLight["distance"] = distance;
+    newLight["color"] = color;
+    newLight["x"] = x;
+    newLight["y"] = y;
+    newLight["z"] = z;
+
+    sceneSchematics.push(newLight);
+    listSchematic();
+    addObject();
 }
 
 // import 3d model
@@ -201,33 +272,14 @@ addElem.importGLTFModel = function (x, y, z) {
 
     reader.onload = function (event) {
         const contents = event.target.result;
-        sceneSchematics.push({
-            "name": input.files[0].name,
-            "type": "importedGLTFModel",
-            "uuid": makeUniqueId(sceneSchematics),
+        let newGLTF = JSON.parse(JSON.stringify(nodeTemplates["gltf"]));
+        newGLTF["uuid"] = makeUniqueId(sceneSchematics);
+        newGLTF["name"] = input.files[0].name;
+        newGLTF["gltfData"] = contents;
 
-            "x": x,
-            "y": y,
-            "z": z,
-
-            "sizeX": 1,
-            "sizeY": 1,
-            "sizeZ": 1,
-
-            "rotx": 0,
-            "roty": 0,
-            "rotz": 0,
-
-            "initScript": "",
-            "updateScript": "",
-            "clickScript": "",
-
-            "gltfData": contents,
-            "mass": 0
-        })
-
-        listSchematic()
-        addObject()
+        sceneSchematics.push(newGLTF);
+        listSchematic();
+        addObject();
     };
 
     input.click()
@@ -242,33 +294,16 @@ addElem.terrain = function (voxsize, tersize, color) {
 
     for (var x = 0; x < terrainSize; x++) {
         for (var y = 0; y < terrainSize; y++) {
-            sceneSchematics.push({
-                "name": "cube",
-                "type": "cube",
-                "uuid": makeUniqueId(sceneSchematics),
-
-                "x": (x * voxelSize) - (terrainSize / 2),
-                "y": (noise.noise(x / 10, y / 10, 0) * 10) - 10,
-                "z": (y * voxelSize) - (terrainSize / 2),
-
-                "rotx": 0,
-                "roty": 0,
-                "rotz": 0,
-
-                "sizeX": voxelSize,
-                "sizeY": voxelSize,
-                "sizeZ": voxelSize,
-
-                "color": color,
-                "tex": false,
-                "opacity": 1,
-
-                "initScript": "",
-                "updateScript": "",
-                "clickScript": "",
-
-                "mass": 0
-            })
+            let newCube = JSON.parse(JSON.stringify(nodeTemplates["cube"]));
+            newCube["uuid"] = makeUniqueId(sceneSchematics);
+            newCube["color"] = color;
+            newCube["sizeX"] = voxelSize;
+            newCube["sizeY"] = voxelSize;
+            newCube["sizeZ"] = voxelSize;
+            newCube["x"] = (x * voxelSize) - (terrainSize / 2);
+            newCube["y"] = (noise.noise(x / 10, y / 10, 0) * 10) - 10;
+            newCube["z"] = (y * voxelSize) - (terrainSize / 2);
+            sceneSchematics.push(newCube);
             generated += 1;
         }
 
@@ -364,3 +399,28 @@ Object.values(elemTypes).forEach(item => {
     document.getElementById("spawnIcon").append(elem);
     document.getElementById("spawnIcon").append(br);
 });
+
+function mcpAddNode(object) {
+    object["uuid"] = makeUniqueId(sceneSchematics);
+    sceneSchematics.push(object);
+    listSchematic();
+    addObject();
+}
+
+function mcpUpdate(object) {
+    const index = sceneSchematics.findIndex(item => item.uuid === object.uuid);
+    if (index !== -1) {
+        sceneSchematics[index] = object;
+        listSchematic();
+        addObject();
+    }
+}
+
+function mcpDelete(uuid) {
+    const index = sceneSchematics.findIndex(item => item.uuid === uuid);
+    if (index !== -1) {
+        sceneSchematics.splice(index, 1);
+        listSchematic();
+        addObject();
+    }
+}

@@ -50,7 +50,7 @@ API functions are divided into three, each differ in their usage. API functions 
 &ensp;&ensp; Example: `game.sendLocalMessage("3.14 is a funny number")`
 
 ### `game.playAudio(url: String)`
-&ensp;&ensp; Used to play an audio track.\
+&ensp;&ensp; Used to play an audio track. Accepts Base64 data as audio.\
 &ensp;&ensp; Example: `game.playAudio("https://example.com/audio.mp3")`
 
 ### `game.spawnMesh(type: String, sizeX: Number, sizeY: Number, sizeZ: Number, x: Number, y: Number, z: Number, mass: Number)`
